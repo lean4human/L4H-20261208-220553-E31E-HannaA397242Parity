@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-220553-E31E-HannaA397242Parity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be the ordinary generating-function coefficients of OEIS A397242, defined by\n\n$$A(x)=\\sum_{n\\ge 0}a(n)x^n=\\exp\\!\\left(x+\\sum_{n\\ge 2}\\frac{n^2-1}{n^2}a(n)x^n\\right).$$\n\nPaul D. Hanna conjectured that for every nonnegative integer $n$,\n\n$$a(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad \\exists\\, k\\in\\mathbb N,\\ n+1=2^k.$$",
+          "title": "Hanna’s parity conjecture for OEIS A397242",
+          "value": "The conjecture determines the parity at every index of the self-referential generating series. Its odd coefficients occur exactly one index before each power of two."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 为 OEIS A397242 的普通生成函数系数，由下式定义。\n\n$$A(x)=\\sum_{n\\ge 0}a(n)x^n=\\exp\\!\\left(x+\\sum_{n\\ge 2}\\frac{n^2-1}{n^2}a(n)x^n\\right).$$\n\nPaul D. Hanna 猜想，对每个非负整数 $n$，都有\n\n$$a(n)\\text{ 为奇数}\\quad\\Longleftrightarrow\\quad \\exists\\, k\\in\\mathbb N,\\ n+1=2^k.$$",
+          "title": "Hanna 的 OEIS A397242 奇偶性猜想",
+          "value": "该猜想确定了这个由隐式方程定义的生成级数在每个下标处的奇偶性。奇数系数恰好出现在每个二次幂减一的下标处。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A397242, revision #23, first COMMENTS item. The sentence was added in revision #2 by Hanna on June 19, 2026.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A397242. TrureTuring proves the parity of the coefficients of the uniquely determined formal differential equation in ExponentialSquareWeightCatalanParity.hanna_conjecture at 6daa4c1eb7e4b9bf2fc02d74c90caca6805d2a29. The Lean4Human proof uses the formal chain rule and uniqueness for a linear differential equation with fixed initial value to connect that result to the exponential equation in the OEIS entry.",
+        "revision": "95872c46ff55b9f4f2fc5b7d90a45d9afb0d3def",
+        "sha256": "2200d3d598ef4f88b464b870ef28ab9551c675df8be2aea228007aa8bdab6555"
+      },
+      "state": "preparing",
+      "target_digest": "515fbf241c65b4801f2587029129f9c5fedfc2021ce846ee1435542d72217ed7"
+    }
+  }
 }
