@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\exp\\!\\left(x+\\sum_{n\\ge 2}\\frac{n^2-1}{n^2}a(n)x^n\\right)",
+      "id": "ordinary-exponent",
+      "lean_fragment": "if n = 0 then 0\n    else if n = 1 then 1\n    else ((n : ℚ) ^ 2 - 1) * coeff n A / (n : ℚ) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "substituting the displayed exponent, whose term of degree zero is zero",
+      "id": "formal-equation",
+      "lean_fragment": "A = (PowerSeries.exp ℚ).subst (a397242Exponent A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the defining equation has a unique solution $A$",
+      "id": "unique-integer-sequence",
+      "lean_fragment": "(∃! A : PowerSeries ℚ, IsA397242 A) ∧\n    ∀ A : PowerSeries ℚ, IsA397242 A →\n      ∃ a : ℕ → ℤ, (∀ n : ℕ, coeff n A = (a n : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad \\exists\\, k\\in\\mathbb N,\\ n+1=2^k.",
+      "id": "parity-support",
+      "lean_fragment": "∀ n : ℕ, Odd (a n) ↔ ∃ k : ℕ, n + 1 = 2 ^ k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-95872c46ff55b9f4f2fc5b7d90a45d9afb0d3def",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses the literal equation in Q[[x]], its unique integral coefficient sequence, and the two-sided power-of-two support at every index.",
+      "credit": "Paul D. Hanna added the conjecture on 19 June 2026 in OEIS revision 2. Revision 23 records the same first comment. TrureTuring proves the differential coefficient form and parity at the pinned commit. The proof adaptation establishes the literal exponential identity.",
+      "motivation": "Hanna asks for the exact set of odd coefficients in the ordinary series defined by the self-referential formal exponential of OEIS A397242.",
+      "statement": "Let $a(n)$ be the ordinary generating-function coefficients of OEIS A397242, defined by\n\n$$A(x)=\\sum_{n\\ge 0}a(n)x^n=\\exp\\!\\left(x+\\sum_{n\\ge 2}\\frac{n^2-1}{n^2}a(n)x^n\\right).$$\n\nPaul D. Hanna conjectured that for every nonnegative integer $n$,\n\n$$a(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad \\exists\\, k\\in\\mathbb N,\\ n+1=2^k.$$",
+      "title": "Hanna’s parity conjecture for OEIS A397242"
+    },
+    "zh": {
+      "contribution": "冻结命题在有理形式幂级数环中表达原指数方程、唯一的整数系数数列及全部下标的二次幂奇性判别。",
+      "credit": "Paul D. Hanna 于 2026 年 6 月 19 日在 OEIS 修订 #2 加入该猜想。修订 #23 保留同一条评论。固定提交中的 TrureTuring 声明证明微分方程及奇偶性，本题的 Lean 解答补齐到原指数方程的推导。",
+      "motivation": "Hanna 在 OEIS A397242 中询问，由隐式形式指数方程定义的普通生成级数在哪些下标具有奇数系数。",
+      "statement": "设 $a(n)$ 为 OEIS A397242 的普通生成函数系数，由下式定义。\n\n$$A(x)=\\sum_{n\\ge 0}a(n)x^n=\\exp\\!\\left(x+\\sum_{n\\ge 2}\\frac{n^2-1}{n^2}a(n)x^n\\right).$$\n\nPaul D. Hanna 猜想，对每个非负整数 $n$，都有\n\n$$a(n)\\text{ 为奇数}\\quad\\Longleftrightarrow\\quad \\exists\\, k\\in\\mathbb N,\\ n+1=2^k.$$",
+      "title": "Hanna 的 OEIS A397242 奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-220553-E31E-HannaA397242Parity",
+  "review_scope": {
+    "boundary_cases": "The exponent has constant term zero and linear coefficient one. The series has a(0)=a(1)=1. At n=0 the witness k=0 expresses 1=2^0.",
+    "correspondence": {
+      "conclusion": "There exists a unique rational series satisfying the equation. Its coefficients are integers, and they are odd precisely at n+1 a power of two.",
+      "correspondence": "The published exponent branches at n=0 and n=1 preserve the formal substitution and its initial values. Integer oddness and the existential natural exponent express both directions of the first comment.",
+      "definitions": "A is a rational formal power series with ordinary coefficients. L has constant term zero, linear term x and degree-n coefficient ((n^2-1)/n^2) times the degree-n coefficient of A for n>=2. The equation is A=exp(L).",
+      "hypotheses": "All indices are natural with offset zero. The exponent integer k is nonnegative. The target quantifies over solutions of the exact displayed equation.",
+      "reviewer": "site-review-sknt7XP6AFOp8yKzJm_EC2aEL9Oby7E1t1oZdzN-Zmk",
+      "scope": "The first A397242 comment. The other two congruences and the factorial-normalized limit are separate statements of that entry. FORMULA (2) relates this parity support to A397241's all-odd conjecture by compositional change of variable.",
+      "source_statement": "OEIS A397242 revision 23, first COMMENTS item, together with NAME, OFFSET and FORMULA (3). Revision 2 records Hanna's original addition."
+    },
+    "dependencies": "Mathlib formal exponential and substitution operations, plus the pinned TrureTuring log_derivative_identity, coeff_M_rat, generating_unique and hanna_conjecture. The compiled proof transports the differential equation through the formal chain rule and uniqueness.",
+    "domains": "Q[[x]] for the formal equation, Z for coefficients identified in Q, and N including zero for indices and exponents.",
+    "nonvacuity": "The canonical integer recurrence gives an exponential solution with prefix 1, 1, 2, 15. All rational solutions of the exponential equation equal it.",
+    "preparer": "site-publication-95872c46ff55b9f4f2fc5b7d90a45d9afb0d3def",
+    "reviewer": "site-review-sknt7XP6AFOp8yKzJm_EC2aEL9Oby7E1t1oZdzN-Zmk",
+    "source_sha256": "2200d3d598ef4f88b464b870ef28ab9551c675df8be2aea228007aa8bdab6555",
+    "target_digest": "515fbf241c65b4801f2587029129f9c5fedfc2021ce846ee1435542d72217ed7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A397242, revision #23, first COMMENTS item. The sentence was added in revision #2 by Hanna on June 19, 2026.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A397242. TrureTuring proves the parity of the coefficients of the uniquely determined formal differential equation in ExponentialSquareWeightCatalanParity.hanna_conjecture at 6daa4c1eb7e4b9bf2fc02d74c90caca6805d2a29. The Lean4Human proof uses the formal chain rule and uniqueness for a linear differential equation with fixed initial value to connect that result to the exponential equation in the OEIS entry.",
+    "revision": "95872c46ff55b9f4f2fc5b7d90a45d9afb0d3def",
+    "sha256": "2200d3d598ef4f88b464b870ef28ab9551c675df8be2aea228007aa8bdab6555"
+  },
+  "source_digest": "2200d3d598ef4f88b464b870ef28ab9551c675df8be2aea228007aa8bdab6555",
+  "sources": {
+    "README.md": {
+      "sha256": "2200d3d598ef4f88b464b870ef28ab9551c675df8be2aea228007aa8bdab6555"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Exp\n\nopen PowerSeries\n\n/-- The exponent in the defining ordinary generating function of OEIS A397242. -/\nnoncomputable def a397242Exponent (A : PowerSeries ℚ) : PowerSeries ℚ :=\n  mk fun n =>\n    if n = 0 then 0\n    else if n = 1 then 1\n    else ((n : ℚ) ^ 2 - 1) * coeff n A / (n : ℚ) ^ 2\n\n/-- The exponential is formal substitution at the series with zero term in degree zero. -/\ndef IsA397242 (A : PowerSeries ℚ) : Prop :=\n  A = (PowerSeries.exp ℚ).subst (a397242Exponent A)\n\n/-- Hanna's first conjecture in the comments of OEIS A397242. -/\ndef wishpool_target_prop : Prop :=\n  (∃! A : PowerSeries ℚ, IsA397242 A) ∧\n    ∀ A : PowerSeries ℚ, IsA397242 A →\n      ∃ a : ℕ → ℤ, (∀ n : ℕ, coeff n A = (a n : ℚ)) ∧\n        ∀ n : ℕ, Odd (a n) ↔ ∃ k : ℕ, n + 1 = 2 ^ k\n",
+    "state": "preparing",
+    "target_digest": "515fbf241c65b4801f2587029129f9c5fedfc2021ce846ee1435542d72217ed7"
+  },
+  "target_id": "proposition"
+}
