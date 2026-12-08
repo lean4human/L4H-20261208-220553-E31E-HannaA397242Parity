@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The degree-zero coefficient is zero and the degree-one coefficient is one.",
+      "clause": "ordinary-exponent",
+      "conclusion": "The exponent agrees with the NAME field, including the rational factor (n^2-1)/n^2.",
+      "definitions": "PowerSeries.mk builds the exponent coefficientwise in Q from the ordinary coefficient of A.",
+      "dependencies": "Mathlib PowerSeries.mk and the rational field operations supply the coefficient construction.",
+      "hypotheses": "The branches n=0 and n=1 specify the constant and linear terms before evaluating the rational weight at n>=2.",
+      "nonvacuity": "At degree two the coefficient is three quarters of the degree-two coefficient of A.",
+      "quantifiers": "Each coefficient of the exponent is specified at every natural degree.",
+      "scope_and_credit": "The NAME gives Hanna's sequence definition in revision 23.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Its constant and linear coefficients are both one.",
+      "clause": "formal-equation",
+      "conclusion": "The predicate states the literal exponential equation of NAME.",
+      "definitions": "PowerSeries.exp over Q is the formal series with coefficients 1/j!, composed with the displayed exponent.",
+      "dependencies": "The proof uses Mathlib derivative_subst and derivative_exp with the zero constant term. The fixed upstream log_derivative_identity and coeff_M_rat supply the canonical solution's differential identity.",
+      "hypotheses": "The inner series has zero constant coefficient, so the substitution is defined coefficientwise.",
+      "nonvacuity": "The normalized integer construction satisfies the literal equation by the formal chain rule and uniqueness for F'=F L'.",
+      "quantifiers": "The equation defines a predicate of a rational formal series A.",
+      "scope_and_credit": "The literal equation is Hanna's definition. TrureTuring proves the coefficient differential form and the reviewed Lean4Human adapter proves the exponential formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the equation gives a(0)=1. At degree one it gives a(1)=1.",
+      "clause": "unique-integer-sequence",
+      "conclusion": "The definition specifies exactly one sequence of integers.",
+      "definitions": "The usual integer-to-rational ring embedding represents the coefficients without factorial scaling.",
+      "dependencies": "The fixed upstream generating_unique identifies any rational solution after formal differentiation. The canonical integer recurrence supplies the integer witnesses.",
+      "hypotheses": "The only hypothesis on a series is the defining equation. The rational exponent weight is defined at all degrees.",
+      "nonvacuity": "The independently compiled adapter constructs the actual solution. For example the first four terms are 1, 1, 2, 15.",
+      "quantifiers": "Existence and uniqueness range over all rational formal series. The integer sequence represents every coefficient of any solution.",
+      "scope_and_credit": "Existence, uniqueness and integrality justify the sequence referred to in the source. The parity condition is tested on its ordinary coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index n=0 corresponds to k=0. At n=1 the exponent is k=1. At positive even indices, the coefficients are even.",
+      "clause": "parity-support",
+      "conclusion": "The odd coefficients are exactly those at n=2^k-1 in both directions.",
+      "definitions": "Odd is integer oddness. The conclusion uses the shifted index n+1 and nonnegative powers of two.",
+      "dependencies": "At the pinned commit hanna_conjecture has exactly this biconditional for the canonical integer coefficients. The compiled adapter identifies those coefficients with the exponential series.",
+      "hypotheses": "The integer witness represents the unique series' coefficients by exact equality in Q.",
+      "nonvacuity": "The equation fixes the initial odd coefficients and both forward and reverse implications apply to all indices.",
+      "quantifiers": "The equivalence holds for every natural n and permits every natural k.",
+      "scope_and_credit": "Paul D. Hanna added COMMENTS item 1 in revision 2. The two modulo-three conjectures and the factorial-normalized limit are separate source clauses.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c683fac7321aaa691c5d429315129605531fbb9f9eb4406716b20846ec2a030c",
+  "repository": "lean4human/L4H-20261208-220553-E31E-HannaA397242Parity",
+  "reviewer_operation": "site-review-sknt7XP6AFOp8yKzJm_EC2aEL9Oby7E1t1oZdzN-Zmk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Revision 23 preserves the first conjecture added by Paul D. Hanna in revision 2. NAME fixes the formal ordinary exponential equation, OFFSET includes zero, and the first COMMENTS line fixes both sides of the parity equivalence. The English and Chinese publication statements use the same equation and quantifiers. The frozen Target.lean is byte-identical to the accepted input. Its additional existence, uniqueness and integer coefficient clauses make the defining equation and parity interpretation explicit. The independently compiled proof obtains the literal exponential from the differential identity and the formal chain rule, and uses the exact pinned parity declaration at every natural index.",
+  "source_digest": "2200d3d598ef4f88b464b870ef28ab9551c675df8be2aea228007aa8bdab6555",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "该猜想确定了这个由隐式方程定义的生成级数在每个下标处的奇偶性。奇数系数恰好出现在每个二次幂减一的下标处。"
         }
       },
+      "review": {
+        "boundary_cases": "The exponent has constant term zero and linear coefficient one. The series has a(0)=a(1)=1. At n=0 the witness k=0 expresses 1=2^0.",
+        "correspondence": {
+          "conclusion": "There exists a unique rational series satisfying the equation. Its coefficients are integers, and they are odd precisely at n+1 a power of two.",
+          "correspondence": "The published exponent branches at n=0 and n=1 preserve the formal substitution and its initial values. Integer oddness and the existential natural exponent express both directions of the first comment.",
+          "definitions": "A is a rational formal power series with ordinary coefficients. L has constant term zero, linear term x and degree-n coefficient ((n^2-1)/n^2) times the degree-n coefficient of A for n>=2. The equation is A=exp(L).",
+          "hypotheses": "All indices are natural with offset zero. The exponent integer k is nonnegative. The target quantifies over solutions of the exact displayed equation.",
+          "reviewer": "site-review-sknt7XP6AFOp8yKzJm_EC2aEL9Oby7E1t1oZdzN-Zmk",
+          "scope": "The first A397242 comment. The other two congruences and the factorial-normalized limit are separate statements of that entry. FORMULA (2) relates this parity support to A397241's all-odd conjecture by compositional change of variable.",
+          "source_statement": "OEIS A397242 revision 23, first COMMENTS item, together with NAME, OFFSET and FORMULA (3). Revision 2 records Hanna's original addition."
+        },
+        "dependencies": "Mathlib formal exponential and substitution operations, plus the pinned TrureTuring log_derivative_identity, coeff_M_rat, generating_unique and hanna_conjecture. The compiled proof transports the differential equation through the formal chain rule and uniqueness.",
+        "domains": "Q[[x]] for the formal equation, Z for coefficients identified in Q, and N including zero for indices and exponents.",
+        "evidence": {
+          "audit_sha256": "f9ce2117100da1ed20018b2768964604a2e496b6ea0bdb2b9a0dfac57cde4032",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c683fac7321aaa691c5d429315129605531fbb9f9eb4406716b20846ec2a030c"
+        },
+        "nonvacuity": "The canonical integer recurrence gives an exponential solution with prefix 1, 1, 2, 15. All rational solutions of the exponential equation equal it.",
+        "preparer": "site-publication-95872c46ff55b9f4f2fc5b7d90a45d9afb0d3def",
+        "reviewer": "site-review-sknt7XP6AFOp8yKzJm_EC2aEL9Oby7E1t1oZdzN-Zmk",
+        "source_sha256": "2200d3d598ef4f88b464b870ef28ab9551c675df8be2aea228007aa8bdab6555",
+        "target_digest": "515fbf241c65b4801f2587029129f9c5fedfc2021ce846ee1435542d72217ed7"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "95872c46ff55b9f4f2fc5b7d90a45d9afb0d3def",
         "sha256": "2200d3d598ef4f88b464b870ef28ab9551c675df8be2aea228007aa8bdab6555"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "515fbf241c65b4801f2587029129f9c5fedfc2021ce846ee1435542d72217ed7"
     }
   }
